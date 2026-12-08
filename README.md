@@ -126,3 +126,13 @@ npm run stage:production
 ## 사전질문 및 현업검토의견 전체 숨김 (2026-11-27)
 
 운영 화면에서 하단 `CL → CEO 사전질문 및 현업검토의견` 영역 전체를 **숨김 처리**합니다. `app/src/prework-data.js`의 기존 두 주제와 현업검토의견 원문, `PreworkSection.jsx` 컴포넌트는 삭제하지 않습니다. 복구 시 `app/src/App.jsx`의 `SHOW_PREWORK_SECTION`을 `true`로 설정하고 재배포하면 됩니다. 화면에서 영역과 제목·표·상세 항목이 렌더링되지 않으며, 기존 질문 작성·공감·QR 및 다른 영역은 변경하지 않습니다.
+
+## 교원그룹 인재개발팀 전용 페이지 (2026-12-09)
+
+교원그룹 인재개발팀용 질문·답변 페이지를 별도 진입점으로 준비했습니다. 기존 Board 화면과 전체 질문 자료를 보존하며, 교원 페이지에서는 별도 데이터 영역만 사용합니다.
+
+- 배포 후 주소: https://01chungee10.github.io/Board/kyowon.html
+- 원본 보존·DB 적용·개발 안내: [교원 페이지 안내](docs/kyowon/README.md)
+- 전용 빌드: `npm run stage:kyowon`
+- 현재시점 전체 자료 백업용 읽기 전용 SQL: `scripts/export-existing-board.sql`
+- 새 영역 권한 확인용 읽기 전용 SQL: `scripts/verify-kyowon-permissions.sql`

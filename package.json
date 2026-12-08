@@ -10,9 +10,18 @@
     "test": "node --test tests/*.test.mjs",
     "stage:preview": "npm run build && node scripts/stage-preview.mjs",
     "brand:build": "node scripts/build-brand-art.mjs",
-    "stage:production": "npm run stage:preview && node scripts/stage-production.mjs"
+    "stage:production": "npm run stage:preview && node scripts/stage-production.mjs",
+    "dev:kyowon": "vite --config vite.kyowon.config.js --mode kyowon --host 127.0.0.1 --port 5191",
+    "build:kyowon": "vite build --config vite.kyowon.config.js --mode kyowon",
+    "stage:kyowon": "npm run build:kyowon && node scripts/stage-kyowon.mjs && node scripts/verify-kyowon-preservation.mjs",
+    "theme:kyowon": "astryx theme build app/src/kyowon/astryx/theme.ts --out app/src/kyowon/astryx/kyowon-board.css",
+    "check:kyowon-theme": "astryx theme build app/src/kyowon/astryx/theme.ts --out app/src/kyowon/astryx/kyowon-board.css --check",
+    "prebuild:kyowon": "npm run theme:kyowon"
   },
   "dependencies": {
+    "@astryxdesign/core": "0.7.17",
+    "@astryxdesign/theme-neutral": "0.7.17",
+    "@stylexjs/stylex": "0.19.0",
     "@supabase/supabase-js": "^2.75.1",
     "lucide-react": "^0.468.0",
     "qrcode.react": "^4.2.0",
@@ -20,6 +29,7 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "0.7.17",
     "playwright": "^1.64.1",
     "sharp": "^0.35.5",
     "vite": "^7.1.5"
