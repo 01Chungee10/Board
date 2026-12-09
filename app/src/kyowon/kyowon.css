@@ -183,3 +183,8 @@ textarea::placeholder{color:#757575}
 .question-content-button>span:first-child>span{display:block;overflow:visible;text-overflow:clip;white-space:normal}
 .astryx-button{max-inline-size:100%}
 @media(forced-colors:active){button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:Highlight}}
+
+.participation-qr{margin:0;justify-self:center;text-align:center;color:var(--ink)}
+.participation-qr svg{display:block;margin-inline:auto;max-inline-size:100%;height:auto}
+.participation-qr figcaption{margin-block-start:.5rem;font-weight:600}
+@media(max-width:700px){.participation-qr{margin-block-start:1rem}.participation-qr svg{inline-size:148px}}
